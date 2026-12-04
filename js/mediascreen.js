@@ -9,6 +9,7 @@ const MediaScreen = (function () {
   const REASONS = {
     format: 'unsupported format',
     size: 'over ' + C.MAX_IMAGE_LONG_SIDE_PX + 'px',
+    bytes: 'over ' + (C.MAX_TICK_BYTES / C.BYTES_PER_MB) + ' MB',
     duplicate: 'already added',
     error: 'could not be saved',
   };

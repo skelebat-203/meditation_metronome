@@ -103,7 +103,8 @@ Facts table (rationale for the decision below). Limits are **not a security cont
 **Decided (user, 2026-11-15): an image size limit only.**
 - **Image limit:** reject an image whose long side exceeds `OWN_MEDIA.MAX_IMAGE_LONG_SIDE_PX` = **4096** (named constant; value lives only there). Reject, not downscale: the original stays untouched and there is no re-encode code. Checked after `Image.decode()`, using the decoded width and height. The rejection notice is shown inside `<main>`, names the file and states the limit, e.g. "{name} is too large: the long side is over 4096px." It is listed in the add summary (see Failure handling).
 - The **hint** "Images where the long side is less than 1280px may not fill the screen" (`MIN_IMAGE_LONG_SIDE`) is separate and stays unchanged.
-- **No other caps:** no item-count cap, no per-file size cap, no music cap.
+- **Tick sound size:** a tick sound over `OWN_MEDIA.MAX_TICK_BYTES` (5 MB) is rejected at import, with the reason "over 5 MB". Decided in the v1.2 security review (user, 2026-11-15): the metronome reads a tick sound whole to decode it, so the size is bounded.
+- **No other caps:** no item-count cap, no music cap, no size cap on music or images (images are limited by long side only).
 - **Storage full** (`QuotaExceededError`) and **decode failures** are handled with notices (see Failure handling).
 - **Used line:** the My media screen shows an informational "Used {X} MB" line, from `navigator.storage.estimate()` or the sum of stored `size` values when `estimate()` is absent. It is not a limit.
 - Rejected alternatives: no caps at all (a huge photo can stall or crash the slideshow, row b); downscaling (quality loss, extra code and memory); count and total-size caps (guessed numbers, do not address row b, can block a user with plenty of space).

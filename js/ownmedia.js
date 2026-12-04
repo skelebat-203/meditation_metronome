@@ -89,6 +89,66 @@ const OwnMedia = (function () {
     });
   }
 
+  // Reads the pixel size from the file header (PNG, JPEG, WebP) without decoding the image.
+  // Resolves null when the format is not recognised; the caller then decodes as before.
+  const PNG_SIGNATURE = 0x89504e47;
+  const RIFF = 0x52494646;
+  const WEBP = 0x57454250;
+  const WEBP_VP8 = 0x56503820; // 'VP8 '
+  const WEBP_VP8L = 0x5650384c; // 'VP8L'
+  const WEBP_VP8X = 0x56503858; // 'VP8X'
+  const JPEG_SOI = 0xffd8;
+  const HEADER_BYTES = 30;
+
+  function readBytes(blob, start, len) {
+    return blob.slice(start, start + len).arrayBuffer().then(function (buf) { return new DataView(buf); });
+  }
+
+  // Walks JPEG segments to the first frame header (SOF0..SOF15, minus DHT, JPG and DAC).
+  function jpegSize(file, pos) {
+    return readBytes(file, pos, 4).then(function (v) {
+      if (v.getUint8(0) !== 0xff) return null;
+      const marker = v.getUint8(1);
+      if (marker === 0xd9 || marker === 0xda) return null; // end of image, or scan data before any frame header
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return readBytes(file, pos + 5, 4).then(function (f) { return { w: f.getUint16(2), h: f.getUint16(0) }; });
+      }
+      // Markers without a length: fill bytes (0xff) and restart markers (0xd0..0xd7); skip only the marker.
+      if (marker === 0xff || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) return jpegSize(file, pos + 1);
+      return jpegSize(file, pos + 2 + v.getUint16(2));
+    });
+  }
+
+  function webpSize(v) {
+    const chunk = v.getUint32(12);
+    if (chunk === WEBP_VP8) return { w: v.getUint16(26, true) & 0x3fff, h: v.getUint16(28, true) & 0x3fff };
+    if (chunk === WEBP_VP8X) {
+      return {
+        w: 1 + (v.getUint8(24) | (v.getUint8(25) << 8) | (v.getUint8(26) << 16)),
+        h: 1 + (v.getUint8(27) | (v.getUint8(28) << 8) | (v.getUint8(29) << 16)),
+      };
+    }
+    if (chunk === WEBP_VP8L) {
+      const b1 = v.getUint8(22);
+      const b2 = v.getUint8(23);
+      const b3 = v.getUint8(24);
+      return {
+        w: 1 + (v.getUint8(21) | ((b1 & 0x3f) << 8)),
+        h: 1 + ((b1 >> 6) | (b2 << 2) | ((b3 & 0x0f) << 10)),
+      };
+    }
+    return null;
+  }
+
+  function headerSize(file) {
+    return readBytes(file, 0, HEADER_BYTES).then(function (v) {
+      if (v.getUint32(0) === PNG_SIGNATURE) return { w: v.getUint32(16), h: v.getUint32(20) };
+      if (v.getUint16(0) === JPEG_SOI) return jpegSize(file, 2);
+      if (v.getUint32(0) === RIFF && v.getUint32(8) === WEBP) return webpSize(v);
+      return null;
+    }).catch(function () { return null; }); // truncated or unreadable: let the decode check decide
+  }
+
   function nameOf(file) {
     return file.name.replace(/\.[^.]*$/, '') || 'Untitled';
   }
@@ -105,10 +165,15 @@ const OwnMedia = (function () {
     const name = nameOf(file);
     const dup = items[kind].some(function (r) { return r.name === name && r.size === file.size; });
     if (dup) return Promise.resolve({ ok: false, reason: 'duplicate' });
+    if (kind === C.KINDS.TICK && file.size > C.MAX_TICK_BYTES) return Promise.resolve({ ok: false, reason: 'bytes' });
     const url = URL.createObjectURL(file);
     const check = kind === C.KINDS.IMAGE
-      ? checkImage(url).then(function (img) {
-        return Math.max(img.naturalWidth, img.naturalHeight) > C.MAX_IMAGE_LONG_SIDE_PX ? 'size' : null;
+      ? headerSize(file).then(function (d) {
+        // A too-large image is rejected from its header, before anything is decoded.
+        if (d && Math.max(d.w, d.h) > C.MAX_IMAGE_LONG_SIDE_PX) return 'size';
+        return checkImage(url).then(function (img) {
+          return Math.max(img.naturalWidth, img.naturalHeight) > C.MAX_IMAGE_LONG_SIDE_PX ? 'size' : null;
+        });
       })
       : checkAudio(url).then(function () { return null; });
     return check.catch(function () { return 'format'; }).then(function (problem) {

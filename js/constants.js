@@ -28,17 +28,17 @@ const APP = Object.freeze({
     RANDOM: 'random', // track choice sentinel: random start track (form value and saved value)
     RANDOM_LABEL: 'Random',
     TRACKS: Object.freeze([
-      Object.freeze({ title: 'Above the Clouds', src: 'assets/music/above-the-clouds.opus' }),
-      Object.freeze({ title: 'Bathed in the Light', src: 'assets/music/bathed-in-the-light.opus' }),
-      Object.freeze({ title: 'Ephemera', src: 'assets/music/ephemera.opus' }),
+      Object.freeze({ title: 'Accept Fate', src: 'assets/music/accept-fate.opus' }),
+      Object.freeze({ title: 'Ambient Peaceful Sunset Background', src: 'assets/music/ambient-peaceful-sunset-background.opus' }),
+      Object.freeze({ title: 'Bowls and Nature', src: 'assets/music/bowls-and-nature.opus' }),
+      Object.freeze({ title: 'Dreamy Peaceful Love', src: 'assets/music/dreamy-peaceful-love.opus' }),
+      Object.freeze({ title: 'Dreamy Psychedelic Soundscape', src: 'assets/music/dreamy-psychedelic-soundscape.opus' }),
+      Object.freeze({ title: 'Dreamy Weekend', src: 'assets/music/dreamy-weekend.opus' }),
+      Object.freeze({ title: 'Ethereal Cathedral Bowl', src: 'assets/music/ethereal-cathedral-bowl.opus' }),
+      Object.freeze({ title: 'Gentle Blessings', src: 'assets/music/gentle-blessings.opus' }),
       Object.freeze({ title: 'Glory in Her Mind', src: 'assets/music/glory-in-her-mind.opus' }),
-      Object.freeze({ title: 'Healing', src: 'assets/music/healing.opus' }),
-      Object.freeze({ title: 'Meditation Impromptu 01', src: 'assets/music/meditation-impromptu-01.opus' }),
-      Object.freeze({ title: 'Meditation Impromptu 02', src: 'assets/music/meditation-impromptu-02.opus' }),
-      Object.freeze({ title: 'Meditation Impromptu 03', src: 'assets/music/meditation-impromptu-03.opus' }),
-      Object.freeze({ title: 'Monday Meditation', src: 'assets/music/monday-meditation.opus' }),
-      Object.freeze({ title: 'Penumbra', src: 'assets/music/penumbra.opus' }),
-      Object.freeze({ title: 'Post Drone', src: 'assets/music/post-drone.opus' }),
+      Object.freeze({ title: 'Serene Happenings', src: 'assets/music/serene-happenings.opus' }),
+      Object.freeze({ title: 'The Temple Within', src: 'assets/music/the-temple-within.opus' }),
     ]),
     DEFAULT_VOLUME: 0.5, // 0..1
     REPEAT: Object.freeze({
@@ -84,6 +84,7 @@ const APP = Object.freeze({
     MAX_IMAGE_LONG_SIDE_PX: 4096, // longer images are rejected
     MIN_IMAGE_LONG_SIDE_PX: 1280, // shorter images may not fill the screen (hint only)
     DECODE_TIMEOUT_MS: 10000, // audio validation gives up after this long
+    MAX_TICK_BYTES: 5242880, // a custom tick sound over 5 MB is rejected (it is read whole to decode)
     MAX_TICK_S: 1, // a custom tick sound plays at most this long
     TICK_FADE_S: 0.05, // fade-out at the end of a cut tick
     CHIME_RATE: 0.8, // custom sound as a mark chime: playback rate (end chime: times its pitch)

@@ -6,19 +6,19 @@ Third-party assets used in Meditation Metronome. Only CC0, public domain, and CC
 
 | File | Title | Author | Source | License |
 |---|---|---|---|---|
-| `assets/music/healing.opus` | Healing | Kevin MacLeod (incompetech.com) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Healing_(Kevin_MacLeod)_(ISRC_USUAN1200048).oga) | [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/deed.en) |
-| `assets/music/meditation-impromptu-01.opus` | Meditation Impromptu 01 | Kevin MacLeod (incompetech.com) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_01_-_Meditation_Impromptu_01.ogg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| `assets/music/meditation-impromptu-02.opus` | Meditation Impromptu 02 | Kevin MacLeod (incompetech.com) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_02_-_Meditation_Impromptu_02.ogg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| `assets/music/meditation-impromptu-03.opus` | Meditation Impromptu 03 | Kevin MacLeod (incompetech.com) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_03_-_Meditation_Impromptu_03.ogg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| `assets/music/bathed-in-the-light.opus` | Bathed in the Light | Kevin MacLeod (incompetech.com) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Bathed_in_the_Light.ogg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| `assets/music/above-the-clouds.opus` | Above the Clouds | John Bartmann | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_above-the-clouds-master.ogg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `assets/music/ephemera.opus` | Ephemera | Scott Buckley | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Ephemera.oga) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| `assets/music/monday-meditation.opus` | Monday Meditation | Wayne Kinos | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wayne_Kinos_-_02_-_Monday_Meditation.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| `assets/music/penumbra.opus` | Penumbra | Scott Buckley | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Penumbra.oga) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| `assets/music/post-drone.opus` | Post Drone | Uuriter | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Uuriter_-_10_-_Post_Drone.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
-| `assets/music/glory-in-her-mind.opus` | Glory in Her Mind | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/glory-in-her-mind) |  |
+| `assets/music/glory-in-her-mind.opus` | Glory in Her Mind | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/accept-fate.opus` | Accept Fate | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/ambient-peaceful-sunset-background.opus` | Ambient Peaceful Sunset Background | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/bowls-and-nature.opus` | Bowls and Nature | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/dreamy-peaceful-love.opus` | Dreamy Peaceful Love | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/dreamy-psychedelic-soundscape.opus` | Dreamy Psychedelic Soundscape | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/dreamy-weekend.opus` | Dreamy Weekend | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/ethereal-cathedral-bowl.opus` | Ethereal Cathedral Bowl | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/gentle-blessings.opus` | Gentle Blessings | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/serene-happenings.opus` | Serene Happenings | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
+| `assets/music/the-temple-within.opus` | The Temple Within | California Sound Healing Collective | [itch.io](https://ctmusic.itch.io/) |  |
 
-Changes to the music: every track was re-encoded to Opus (48 kbps) with a 2 s fade-in and 3 s fade-out so it loops smoothly. Healing was trimmed to 1:00–4:00 of the original; Ephemera and Penumbra to 1:00–4:00; Above the Clouds to 0:30–3:30; Post Drone to 3:10–6:10; Meditation Impromptu 01–03 and Monday Meditation to their first 3:00. Bathed in the Light and Glory in Her Mind are full length. Glory in Her Mind has no license listed (user decision, 2026-11-15; an exception to the license rule).
+Changes to the music: every track was re-encoded to Opus (48 kbps), full length, with no fades so the loops stay seamless. No track has a license listed: the artist gave the right to use the tracks, and there is no other license (user decision, 2026-12-04; an exception to the license rule). All tracks are credited to the artist's itch.io page.
 
 ## Images
 
