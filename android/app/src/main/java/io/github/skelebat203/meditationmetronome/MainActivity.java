@@ -2,6 +2,7 @@ package io.github.skelebat203.meditationmetronome;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
@@ -36,6 +37,8 @@ public class MainActivity extends Activity {
     private static final int REQUEST_PICK = 1;
     private static final String MIME_ANY = "*/*";
     private static final String SCHEME_CONTENT = "content";
+    // Must match the link in index.html. The only address that leaves the app.
+    private static final String PRIVACY_URL = "https://skelebat-203.github.io/meditation_metronome/privacy/";
 
     private WebView webView;
     private ValueCallback<Uri[]> pendingPick;
@@ -199,6 +202,18 @@ public class MainActivity extends Activity {
         return url.startsWith(ASSET_ROOT);
     }
 
+    /** Hands the privacy policy, and nothing else, to the system browser. The app itself stays offline. */
+    private static void openIfPrivacyPolicy(Context context, String url) {
+        if (!PRIVACY_URL.equals(url)) {
+            return;
+        }
+        try {
+            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL)));
+        } catch (ActivityNotFoundException e) {
+            // No browser on the device: stay on the Settings screen.
+        }
+    }
+
     /** Blocks every navigation and request outside the bundled web files; serves those through the loader. */
     private static class LocalOnlyClient extends WebViewClient {
         private final WebViewAssetLoader loader;
@@ -210,12 +225,15 @@ public class MainActivity extends Activity {
         @Override
         @SuppressWarnings("deprecation")
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            openIfPrivacyPolicy(view.getContext(), url);
             return !isLocal(url);
         }
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return !isLocal(request.getUrl().toString());
+            String url = request.getUrl().toString();
+            openIfPrivacyPolicy(view.getContext(), url);
+            return !isLocal(url);
         }
 
         @Override

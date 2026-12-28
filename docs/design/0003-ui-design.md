@@ -113,6 +113,8 @@ One screen. Opened from the launch screen (Settings) or the meditation screen (S
 │                              │
 │  Credits       Add media >   │  ← attributions (v0.2) · own media (0005)
 │                              │
+│       Privacy policy ↗       │  ← opens in the system browser
+│                              │
 └──────────────────────────────┘
 ```
 
@@ -158,6 +160,7 @@ Items are plain text buttons with no borders and no hint lines (accessible names
 │  Session timer  [ off ]                        │
 │  Keep awake     [ on  ]                        │
 │  Credits                          Add media >  │
+│                Privacy policy ↗                │
 └────────────────────────────────────────────────┘
 ```
 Two columns; the screen scrolls if it does not fit.

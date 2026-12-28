@@ -93,7 +93,7 @@ Run as grouped subagents on a `v0.4` integration branch.
 
 Releases before v1.0 go to beta testers (APKs, not app stores). v1.0 is the full public launch on F-Droid, after background playback (v0.5) is done. Google Play moved to v1.1 by user decision.
 
-1. Submit to F-Droid: fill the recipe (`docs/fdroid/`) — author name, license (GPL-3.0-only or -or-later), category, real versionCode, `UpdateCheckData` if F-Droid can't read the version (security-v0.4 7.1, 7.2); tag the release; merge request to `fdroiddata` from the user's GitLab account. Recipe ✅ (v0.6.1); tag and GitHub release ✅ (v1.0.0); reproducible builds enabled (developer-signed); merge request https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56340 closed 2026-11-08 (F-Droid needs 3 months of maintenance). ⏸️ Resubmit on or after 2027-02-08 with the alignment-preserved signed APK and the rewritemeta fix.
+1. Submit to F-Droid: fill the recipe (`docs/fdroid/`) — author name, license (GPL-3.0-only or -or-later), category, real versionCode, `UpdateCheckData` if F-Droid can't read the version (security-v0.4 7.1, 7.2); tag the release; merge request to `fdroiddata` from the user's GitLab account. Recipe ✅ (v0.6.1); tag and GitHub release ✅ (v1.0.0); reproducible builds enabled (developer-signed); merge request https://gitlab.com/fdroid/fdroiddata/-/merge_requests/56340 closed 2026-11-08 (F-Droid needs 3 months of maintenance). ⏸️ Resubmit on or after 2027-02-08 with the alignment-preserved signed APK and the rewritemeta fix. [p-MetMet-0011]
 2. Update the store listing text (it says background playback is planned). ✅ (v0.6.1, v1.0.0)
 3. Accessibility audit. ✅ (v0.6.3) — `docs/audits/accessibility/accessibility-v1.0.md`; Lighthouse 100.
 4. Security review. ✅ (v1.0.0) — `docs/audits/security/security-v1.0.md`; 7.1 (versionCode range) fixed in v0.6.4.
@@ -104,15 +104,15 @@ Before launch: review every item in [`0004-revisit-before-launch.md`](0004-revis
 
 Started 2026-11-08 while F-Droid waits (user decision). Play requires new personal accounts to run a closed test with at least 12 testers opted in continuously for 14 days before production access (Play Console help, checked 2026-11-08).
 
-1. Play developer account (user): one-time fee and identity verification.
-2. Signing: Play App Signing with a separate upload key (kept out of git), or the existing release key — decide with the user.
+1. Play developer account (user): one-time fee and identity verification. [p-MetMet-0003]
+2. Signing: Play App Signing with a separate upload key (kept out of git), or the existing release key — decide with the user. [p-MetMet-0006]
 3. Signed AAB build (`bundleRelease`), reproducible, no permissions.
-4. Privacy policy page on GitHub Pages (no data collected) and the Data safety form.
+4. Privacy policy page on GitHub Pages (no data collected) and the Data safety form. [p-MetMet-0010: turn Pages on] Play also needs a link inside the app: a Privacy policy link at the bottom of Settings. [p-MetMet-0014]
 5. Play store listing (reuse the fastlane text and images; check Play's limits).
-6. Closed test: 12+ testers for 14 continuous days (user recruits testers).
-7. Apply for production access and submit.
-8. Accessibility audit.
-9. Security review.
+6. Closed test: 12+ testers for 14 continuous days (user recruits testers). [p-MetMet-0001]
+7. Apply for production access and submit. [p-MetMet-0007]
+8. Accessibility audit. [p-MetMet-0008]
+9. Security review. [p-MetMet-0009]
 
 ## v1.2 — Settings features
 
@@ -122,8 +122,8 @@ Started 2026-11-15 while v1.1 (Google Play) waits on the user's account and the 
 2. Music repeat mode: loop the whole (shuffled) list, or repeat a single track. ✅ (v1.2.2)
 3. Save menu: move the save options (This session / Persistent) into a menu at the top right of Settings. UI design approved by the user before code. ✅ (v1.2.3)
 4. Own media: let the user add their own music, images and metronome (tick) sounds; Android WebView moves to `WebViewAssetLoader`. Design decided with the user before code (storage, limits, removal, credits). ✅ (v1.2.6, v1.2.9; device tests passed) — `0005-own-media.md`.
-5. Accessibility audit.
-6. Security review — last; bumps to v1.3.0.
+5. Accessibility audit. [p-MetMet-0004]
+6. Security review — last; bumps to v1.3.0. [p-MetMet-0005]
 
 Added during v1.2: music track Glory in Her Mind, with no license listed (user decision; exception to the license rule) ✅ (v1.2.5).
 

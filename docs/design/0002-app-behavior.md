@@ -42,6 +42,7 @@ Controls:
 - Session timer (default off) — shows elapsed time; separate from Session length
 - Keep screen awake (default on)
 - Add media (button, bottom right, in line with Credits): opens the Add media screen, where the user adds and removes their own music, images and metronome sounds. See `0005`; add and remove apply at once, not through Save.
+- Privacy policy (link, centered below Credits and Add media): opens the published policy in the system browser. This is the only address that leaves the app; the app itself makes no network requests.
 
 ## Display
 - Portrait and landscape. Images fill the screen and are cropped to fit; source images are at least 1920 px on the long side.

@@ -475,6 +475,18 @@ body.controls-hidden .controls {
   margin-top: var(--space-section);
 }
 
+.settings-privacy {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-section) 0 0;
+}
+
+.settings-privacy .btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 /* My media */
 .media-section h2 {
   margin: var(--space-section) 0 var(--space-gap);
