@@ -5,7 +5,7 @@ plugins {
 
 def appId = 'io.github.skelebat203.meditationmetronome'
 def sdkMin = 21
-def sdkTarget = 35
+def sdkTarget = 36
 
 // Web app version comes from the root package.json (one version for web and APK).
 // versionCode is a literal there too, so F-Droid's update checker can read it;

@@ -14,7 +14,7 @@ CMDLINE_TOOLS_URL="https://dl.google.com/android/repository/commandlinetools-lin
 CMDLINE_TOOLS_SHA256="0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
 
 # sdkmanager verifies these packages' checksums itself.
-SDK_PACKAGES=("platform-tools" "build-tools;35.0.0" "platforms;android-35")
+SDK_PACKAGES=("platform-tools" "build-tools;35.0.0" "platforms;android-36")
 
 # The main checkout is the parent of the shared git dir, so worktrees resolve to the same place.
 MAIN_ROOT="$(cd "$(dirname "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)")" && pwd)"

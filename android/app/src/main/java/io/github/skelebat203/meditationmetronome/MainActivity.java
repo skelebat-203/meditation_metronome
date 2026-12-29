@@ -5,8 +5,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Insets;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowInsets;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -14,6 +17,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -50,7 +54,7 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         // Same color as the splash and the page, so there is no white flash while loading.
         webView.setBackgroundColor(getResources().getColor(R.color.app_background));
-        setContentView(webView);
+        showBetweenSystemBars(webView);
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
@@ -79,6 +83,25 @@ public class MainActivity extends Activity {
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(START_URL);
         }
+    }
+
+    // Android 15+ draws apps behind the system bars. Pad the page so nothing sits under the bars,
+    // the camera cutout or the keyboard; older WebViews lack safe-area insets to do this in CSS.
+    private void showBetweenSystemBars(WebView page) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            setContentView(page);
+            return;
+        }
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(getResources().getColor(R.color.app_background));
+        frame.addView(page);
+        frame.setOnApplyWindowInsetsListener((view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
+        setContentView(frame);
     }
 
     @Override
