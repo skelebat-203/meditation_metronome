@@ -1,7 +1,7 @@
 {
   "name": "meditation-metronome",
-  "version": "1.2.13",
-  "versionCode": 10213,
+  "version": "1.2.14",
+  "versionCode": 10214,
   "private": true,
   "description": "Meditation Metronome. Plain HTML/CSS/JS app; this file holds dev-only test tooling.",
   "license": "SEE LICENSE IN LICENSE",

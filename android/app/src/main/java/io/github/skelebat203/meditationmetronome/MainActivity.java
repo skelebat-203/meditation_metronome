@@ -116,11 +116,8 @@ public class MainActivity extends Activity {
         webView.onResume();
     }
 
-    @Override
-    protected void onPause() {
-        webView.onPause();
-        super.onPause();
-    }
+    // No onPause override: WebView.onPause() is left out so a session can keep playing while another
+    // app is on screen.
 
     @Override
     protected void onDestroy() {
