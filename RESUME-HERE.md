@@ -3,6 +3,10 @@
 Roadmap: [`docs/design/0001-roadmap.md`](docs/design/0001-roadmap.md) · Behavior spec: [`docs/design/0002-app-behavior.md`](docs/design/0002-app-behavior.md)
 
 ## Current version
+v1.2.15 — Track list that stays open and plays a picked track, replacing the Track dropdown and preview button (v1.2/8). Release build for the closed test is next; the v1.1 closed test is running.
+
+v1.2.14 — Audio keeps playing while another app is viewed: `WebView.onPause()` is no longer called (v1.2/7; phone-tested; not tested on GrapheneOS).
+
 v1.2.13 — Targets Android 16 (API 36), which Play requires; page padded clear of system bars, Back behavior unchanged (v1.1/3; phone-tested). The closed-test release was sent to Google for review on 2026-12-29 (Play App Signing with the F-Droid key; testers from two Google Groups). Next for v1.1: after approval, share the opt-in link, submit the app on testerscommunity.com, and run the 14-day closed test.
 
 Before that, v1.2.12 added the privacy policy link at the bottom of Settings (v1.1/4).
@@ -10,7 +14,7 @@ Before that, v1.2.12 added the privacy policy link at the bottom of Settings (v1
 Before that, v1.2.11 — music replaced with ten new loop tracks plus a loop version of Glory in Her Mind, all by California Sound Healing Collective (no license; right to use only, user decision 2026-12-04); also the security-review hardening of own media (5 MB tick-sound cap, image size read from the file header). v1.2 features are done and phone-tested (standard Android and GrapheneOS, all passed): 1 and 3 min options (v1.2.1), Music repeat now a Loop: All | Selected pill (v1.2.2, v1.2.4), Settings Save menu (v1.2.3), track Glory in Her Mind with no license by user decision (v1.2.5), own music/images/metronome sounds with the Android origin switch (v1.2.6), check-credits fix (v1.2.7), `assets/to_add` excluded from the APK (v1.2.8), Tick sound dropdown (v1.2.9). Next: accessibility audit (v1.2/5), then security review (v1.2/6), which bumps to v1.3.0. v1.1 (Google Play) is still open: Play Console signup (blocked by Google's new-account check), tester recruiting, then PEPK export of the F-Droid key; its commits land under the current v1.2.x number.
 
 ## Handoff for the audit session (v1.2 steps 5 and 6)
-- Start state: v1.2.12 and v1.2.13 are on `v1.2-privacy-link`, not yet merged to `main`. Read the steering files, the roadmap, `0002`–`0005`, and the two prior audits for format: [`accessibility-v1.0.md`](docs/audits/accessibility/accessibility-v1.0.md), [`security-v1.0.md`](docs/audits/security/security-v1.0.md).
+- Start state: v1.2.12 and v1.2.13 are on `main`. Steps 7 and 8 below are done. Read the steering files, the roadmap, `0002`–`0005`, and the two prior audits for format: [`accessibility-v1.0.md`](docs/audits/accessibility/accessibility-v1.0.md), [`security-v1.0.md`](docs/audits/security/security-v1.0.md).
 - Run the audits as the plan below says: accessibility first, security last. The user reviews and approves each; findings Low+ are fixed in the same version (LOCAL severity matrix).
 - Leftover: a git worktree `.claude/worktrees/test-fast` holds a throwaway fast-timing test build (uncommitted). Ask the user before removing it.
 - The user's global `~/.claude/rules/dev-workflow.md` may now have a "dev branch for multi-feature sessions" rule (user was to paste it); if so, it applies to any new multi-feature session.
@@ -35,6 +39,12 @@ Versions follow the versioning rules: each feature gets its own patch version an
 6. **Security review** (v1.2/6) — last; bumps to v1.3.0 (a release boundary: built, signed artifact per `versioning.md`).
    - Source: roadmap v1.2 item 6 · Files: `docs/audits/security/security-v1.2.md` · Verify: user approves; findings Low+ fixed · Deps: 5
    - Scope: Android origin moved from `file:///android_asset/` to WebViewAssetLoader (`https://appassets.androidplatform.net/`, in-app only, no network); new dependency `androidx.webkit` 1.14.0 (1.15+ needs minSdk 23; the app keeps 21) and `android.useAndroidX=true`; `MainActivity` file chooser (document picker, `content://` only, local only, callback answered once, no persistable grants, no URIs logged); CSP `blob:` added to `img-src` and `media-src` only; IndexedDB user media (names via `textContent`, 4096 px image limit, decode checks, storage-full handling, privacy: stays on device); `npm audit`; no INTERNET (`aapt dump permissions`); two clean `assembleRelease` builds byte-identical; `assets/to_add` excluded from the APK; the Glory in Her Mind track has no license listed (user exception to the license rule; flag the F-Droid/Play review risk); a metronome sound is read fully into memory to decode (huge files untested).
+7. **Keep playing while another app is viewed** (v1.2/7) ✅ (v1.2.14) — user feedback; runs before step 5.
+   - Source: roadmap v1.2 item 7 · Files: `MainActivity.java`; if needed a service, manifest, store text · Verify: on the phone, sound continues while another app is in front; screen off still works · Deps: none
+   - Result: removing `WebView.onPause()` passed the phone test; no service needed.
+8. **Track list** (v1.2/8) ✅ (v1.2.15) — list stays open, pick plays; runs before step 5.
+   - Source: roadmap v1.2 item 8 · Files: `js/tracklist.js`, `index.html`, `js/app.js`, `js/music.js`, `js/constants.js`, `css/`, `0002`, `0003` · Verify: user checks on the phone, TalkBack included · Deps: design approved ✅
+   - Result: passed the phone test (TalkBack not reported; covered by the step 5 audit).
 
 ### Execution
 - Steps 1–4 run in parallel, one agent and one worktree each (`v1.2-step-N`). Patch numbers are first-come, first-served: a step takes the next number when the user approves it and it merges to `main`, in any order. Agents leave work uncommitted; the main session rebases, bumps the version, commits once and merges after approval.

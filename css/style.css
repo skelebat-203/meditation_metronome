@@ -28,6 +28,9 @@
   --settings-max-width: 60rem;
   --settings-column-min: 18rem;
   --save-panel-min-width: 15rem;
+  --track-list-max-height: 55vh;
+  --font-size-mark: 2rem;
+  --mark-stroke: 1px;
   --rule-width: 1px;
   --controls-fade: 400ms;
   --control-margin: 5px;
@@ -465,6 +468,71 @@ body.controls-hidden .controls {
 
 .btn-preview {
   margin-top: var(--space-gap);
+}
+
+/* Track picker: the list floats over the settings; the backdrop catches the tap that closes it. */
+.track-field {
+  position: relative;
+}
+
+.track-pick {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  background: var(--color-bg);
+  text-align: left;
+}
+
+.track-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  max-height: var(--track-list-max-height);
+  overflow-y: auto;
+  margin-top: var(--control-margin);
+  padding: var(--control-margin);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.track-option {
+  display: flex;
+  min-height: var(--target-min);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  padding: 0 var(--space-gap);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.track-option[aria-selected="true"] {
+  background: var(--color-pressed-bg);
+  color: var(--color-pressed-text);
+  font-weight: 700;
+}
+
+.track-mark {
+  font-size: var(--font-size-mark);
+  font-weight: 700;
+  line-height: 1;
+  -webkit-text-stroke: var(--mark-stroke) currentColor;
+}
+
+.track-group {
+  padding: var(--space-gap) var(--space-gap) 0;
+}
+
+.track-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
 }
 
 .settings-links {

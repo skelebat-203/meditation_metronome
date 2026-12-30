@@ -62,9 +62,13 @@
           <label class="setting"><span>Music</span> <input type="checkbox" id="music" name="music" class="switch"></label>
           <label class="setting" for="music-volume"><span>Music volume</span> <output for="music-volume" class="volume-value" aria-hidden="true"></output></label>
           <input type="range" id="music-volume" name="musicVolume" min="0" max="100" step="5">
-          <label class="setting" for="track"><span>Track</span></label>
-          <select id="track" name="track"></select>
-          <button type="button" class="btn btn-preview" data-action="preview-track"><span aria-hidden="true">▶</span> Play 5 s of track</button>
+          <span id="track-label" class="setting">Track</span>
+          <input type="hidden" name="track">
+          <div class="track-field">
+            <button type="button" id="track-pick" class="btn track-pick" aria-haspopup="listbox" aria-expanded="false" aria-controls="track-list" aria-labelledby="track-label track-value"><span id="track-value"></span> <span aria-hidden="true">▾</span></button>
+            <div id="track-list" class="track-list" role="listbox" aria-labelledby="track-label" hidden></div>
+          </div>
+          <div id="track-backdrop" class="track-backdrop" hidden></div>
           <fieldset id="music-repeat" class="segmented" role="radiogroup">
             <legend>Loop:</legend>
             <div class="segmented-pill">
@@ -142,6 +146,7 @@
   <script src="js/settings.js"></script>
   <script src="js/credits.js"></script>
   <script src="js/mediascreen.js"></script>
+  <script src="js/tracklist.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

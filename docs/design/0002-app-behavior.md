@@ -31,9 +31,9 @@ One screen, opened from either the launch or meditation screen. Changes are appl
 Back with no changes leaves at once. Back with unsaved changes asks "Discard changes?" first (Discard / Keep editing); Android Back does the same. Layout and keyboard behavior: `0003` § Settings screen.
 
 Controls:
-- Music on/off, volume, and track (dropdown). The first choice, Random, is selected by default; the user's own tracks follow the built-ins under an "Uploaded" group; the preview plays the session's current track when Random is selected.
+- Music on/off, volume, and track (a list, `js/tracklist.js`). The first choice, Random, is selected by default; the user's own tracks follow the built-ins under an "Uploaded" group.
 - Loop (two-option switch, "Loop:"): All (default; whole shuffled list, stored `list`) or Selected (repeat the current track, stored `track`). Persistent saves it; This session applies for the session only. A change made mid-session takes effect when the current track ends. Unknown saved values fall back to All.
-- Track preview: plays the selected track for 5 s, fades it out over 2 s, then stops. Starting another preview or leaving Settings stops it.
+- Track list: stays open while tracks are tried. Picking a track plays it on a loop and marks its row with a music note (read as "playing"); picking it again stops it. Picking Random plays nothing. An outside tap, Esc, Tab or Back closes the list and stops the sound, as does leaving the app. In a running session the session's music pauses while a track is tried. A pick only fills in the setting; Save keeps it.
 - Metronome on/off and volume
 - Tick sound (dropdown): soft click / wood block / bell, then an "Uploaded" group with the user's own sounds (`0005`). One "Play tick sound" button plays the selected sound. A removed uploaded sound falls back to soft click.
 - Images on/off
@@ -74,7 +74,7 @@ Not a score or streak; only sound cues.
 - How: the web Screen Wake Lock API (`navigator.wakeLock`), taken when a session starts with the setting on, released when the session ends or the setting is turned off, and taken back when the app returns to the foreground (the browser drops it when the page is hidden). No JavaScript-to-Android bridge (§ Platform), so Android's own keep-screen-on flag is not used.
 - If Keep screen awake is on and the lock is unsupported or refused, a notice says so once per session (same pattern as the music notice): "Could not keep the screen awake. Your screen may turn off during the session."
 - Limitation: WebView supports the API from version 84 (mid-2020). A device whose WebView was never updated past that has no wake lock; there the screen follows the system timeout and the app still runs. Confirmed on GrapheneOS (v0.3 step 4): the WebView grants the lock to the local page and the screen stays on.
-- Device test (v0.3 step 4, GrapheneOS): switching apps or turning the screen off stops the session. Testers report background playback works on (stock) Android; v0.5 marked complete by user decision without a foreground service. GrapheneOS behavior is tracked in `0004`.
+- Background play: the session keeps playing with the screen off and while another app is viewed, because the app does not call `WebView.onPause()` (v1.2.14, phone-tested). No foreground service or permission. Not re-tested on GrapheneOS (`0004` #5).
 
 ## Platform
 - Minimum Android version: 5.0 (API 21). Avoid very new web features; Android 5–7 WebViews stopped updating in 2022–2023.

@@ -199,16 +199,20 @@ const Music = (function () {
     return tracks[Math.floor(Math.random() * tracks.length)].id;
   }
 
-  // Settings preview: plays track i on its own element at volume v for APP.MUSIC.PREVIEW_MS,
-  // then fades it out over APP.MUSIC.PREVIEW_FADE_MS and stops. A new preview replaces the old one.
+  // Settings preview: loops track `id` on its own element at volume v until stopPreview(). A running
+  // session's music is paused meanwhile, so the two are never heard together.
   const previewAudio = new Audio();
-  let previewTimer = null;
-  let previewFadeId = null;
+  previewAudio.loop = true;
+  let pausedForPreview = false;
 
   function preview(id, v) {
     const track = tracks[indexOfId(id)];
     if (!track) return;
     stopPreview();
+    if (playing) {
+      audio.pause();
+      pausedForPreview = true;
+    }
     previewAudio.src = track.src;
     previewAudio.volume = Math.min(1, Math.max(0, v));
     const p = previewAudio.play();
@@ -218,23 +222,13 @@ const Music = (function () {
         if (previewAudio.error) showNotice('Could not play "' + track.title + '".');
       });
     }
-    previewTimer = setTimeout(fadePreview, APP.MUSIC.PREVIEW_MS);
-  }
-
-  function fadePreview() {
-    const from = previewAudio.volume;
-    let step = 0;
-    previewFadeId = setInterval(function () {
-      step++;
-      previewAudio.volume = Math.max(0, from * (1 - step / FADE_STEPS));
-      if (step >= FADE_STEPS) stopPreview();
-    }, APP.MUSIC.PREVIEW_FADE_MS / FADE_STEPS);
   }
 
   function stopPreview() {
-    clearTimeout(previewTimer);
-    clearInterval(previewFadeId);
     previewAudio.pause();
+    if (!pausedForPreview) return;
+    pausedForPreview = false;
+    if (playing) play();
   }
 
   return Object.freeze({

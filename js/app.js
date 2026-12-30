@@ -47,6 +47,7 @@ function showScreen(id, focusEl) {
     document.getElementById(screenId).hidden = screenId !== id;
   });
   current = id;
+  if (id !== APP.SCREEN_IDS.SETTINGS) TrackList.shut();
   const notice = document.getElementById('music-notice');
   if (notice) document.getElementById(id).appendChild(notice); // keep it in the visible <main>
   document.title = SCREEN_TITLES[id];
@@ -69,6 +70,10 @@ function goTo(id, replace) {
 window.addEventListener('popstate', function () {
   if (finishing) {
     endSession();
+    return;
+  }
+  if (TrackList.isOpen()) {
+    TrackList.shut();
     return;
   }
   if (current === APP.SCREEN_IDS.CREDITS || current === APP.SCREEN_IDS.MEDIA) {
@@ -181,7 +186,7 @@ function finishSession(chimeMs) {
   Metronome.fadeOut(APP.SESSION.FADE_MS);
   finishId = setTimeout(function () {
     // Settings may be open on top of the meditation screen.
-    history.go(-SCREEN_DEPTH[current]);
+    history.go(-(SCREEN_DEPTH[current] + (TrackList.isOpen() ? 1 : 0)));
   }, Math.max(chimeMs, APP.SESSION.FADE_MS));
 }
 
@@ -315,6 +320,7 @@ function fillForm(s) {
   form.music.checked = s.music;
   form.musicVolume.value = Math.round(s.musicVolume * 100);
   form.track.value = s.trackChoice;
+  TrackList.render();
   form.musicRepeat.value = s.musicRepeat;
   form.metronome.checked = s.metronome;
   form.metronomeVolume.value = Math.round(s.metronomeVolume * 100);
@@ -351,18 +357,6 @@ function option(value, text) {
   opt.value = value;
   opt.textContent = text;
   return opt;
-}
-
-// Track dropdown: Random, the built-in tracks, then the user's own under a non-selectable "Uploaded" group.
-function renderTrackOptions() {
-  form.track.textContent = '';
-  form.track.appendChild(option(APP.MUSIC.RANDOM, APP.MUSIC.RANDOM_LABEL));
-  const own = document.createElement('optgroup');
-  own.label = APP.OWN_MEDIA.UPLOADED_LABEL;
-  Music.getTracks().forEach(function (t) {
-    (t.own ? own : form.track).appendChild(option(t.id, t.title));
-  });
-  if (own.children.length) form.track.appendChild(own);
 }
 
 // Tick dropdown: the built-in sounds, then the user's own under the same "Uploaded" group.
@@ -526,7 +520,6 @@ const ACTIONS = {
   'keep-editing': function () { hideDiscardNotice(); $('[data-action="back-settings"]').focus(); },
   'open-media': function () { Music.stopPreview(); goTo(APP.SCREEN_IDS.MEDIA); },
   'open-credits': function () { Music.stopPreview(); goTo(APP.SCREEN_IDS.CREDITS); },
-  'preview-track': function () { Music.preview(form.track.value === APP.MUSIC.RANDOM ? Settings.getSession().track : form.track.value, Number(form.musicVolume.value) / 100); },
   'preview-tick': function () {
     Metronome.setVolume(Number(form.metronomeVolume.value) / 100);
     Metronome.preview(form.tickSound.value);
@@ -553,10 +546,11 @@ function syncOwnMedia() {
   Slideshow.setOwnImages(OwnMedia.list(APP.OWN_MEDIA.KINDS.IMAGE).map(function (r) { return r.url; }));
   Settings.reconcile();
   const s = Settings.getSession();
-  renderTrackOptions();
+  TrackList.setTracks(Music.getTracks());
   renderTickOptions();
-  form.track.value = trackValue;
-  if (form.track.value !== trackValue) form.track.value = s.trackChoice;
+  const known = trackValue === APP.MUSIC.RANDOM || Music.hasTrack(trackValue);
+  form.track.value = known ? trackValue : s.trackChoice;
+  TrackList.render();
   form.tickSound.value = tickValue;
   if (form.tickSound.value !== tickValue) form.tickSound.value = s.tickSound;
   if (!dirty) formSnapshot = JSON.stringify(readForm());

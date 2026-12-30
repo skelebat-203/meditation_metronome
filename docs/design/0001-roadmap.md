@@ -78,9 +78,9 @@ Store submissions moved to v1.0 by user decision; the app goes to app stores at 
 
 Run as grouped subagents on a `v0.4` integration branch.
 
-## v0.5 — Background playback ✅ complete (v0.5.1 – v0.6.0)
+## v0.5 — Background playback (v0.5.1 – v0.6.0; item 1 reopened as v1.2/7)
 
-1. Keep the session playing with the screen off: Android foreground service + media notification. ✅ (v0.5.1) — marked complete by user decision: testers report background playback already works on Android; no foreground service built.
+1. Keep the session playing with the screen off: Android foreground service + media notification. Not built (checked 2026-12-30: no background code in the app). Screen off keeps playing; viewing another app stops the sound. Reopened as v1.2/7.
 2. Test on GrapheneOS. ✅ (v0.5.1) — from the v0.3 device test: on GrapheneOS, switching apps or turning the screen off stops the session (tracked in `0004`).
 3. Accessibility audit. ✅ (v0.5.2) — `docs/audits/accessibility/accessibility-v0.5.md`; Lighthouse 100.
 4. Security review; run `npm audit` (deferred from v0.2 by user decision; last pre-1.0 subversion). ✅ (v0.6.0) — `docs/audits/security/security-v0.5.md`; `npm audit` 0 vulnerabilities; no findings.
@@ -124,6 +124,8 @@ Started 2026-11-15 while v1.1 (Google Play) waits on the user's account and the 
 4. Own media: let the user add their own music, images and metronome (tick) sounds; Android WebView moves to `WebViewAssetLoader`. Design decided with the user before code (storage, limits, removal, credits). ✅ (v1.2.6, v1.2.9; device tests passed) — `0005-own-media.md`.
 5. Accessibility audit. [p-MetMet-0004]
 6. Security review — last; bumps to v1.3.0. [p-MetMet-0005]
+7. Keep playing while another app is viewed (user feedback 2026-12-30). First try: leave out `WebView.onPause()`. If that is not enough: foreground service + media notification. Before item 5. ✅ (v1.2.14; leaving out `onPause()` was enough, phone-tested) [p-MetMet-0017]
+8. Track list that stays open: a pick plays the track; an outside tap, Esc or Back closes it; replaces the Track dropdown and the 5 s preview button (user feedback, design approved 2026-12-30). Before item 5. ✅ (v1.2.15; phone-tested) [p-MetMet-0016]
 
 Added during v1.2: music track Glory in Her Mind, with no license listed (user decision; exception to the license rule) ✅ (v1.2.5).
 

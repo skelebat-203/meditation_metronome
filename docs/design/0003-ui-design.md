@@ -96,7 +96,7 @@ One screen. Opened from the launch screen (Settings) or the meditation screen (S
 │                              │
 │  Music              [ on  ]  │
 │  Music volume   ──────●───   │
-│  Track     [ Still Water ▾]  │  ← change music dropdown
+│  Track     [ Still Water ▾]  │  ← opens the track list (stays open)
 │  Loop: [All|Selected]        │  ← pill switch: All / Selected
 │                              │
 │  Metronome          [ on  ]  │
@@ -180,4 +180,4 @@ Changes are applied from the **Save** menu at the top right.
 
 ## My media screen
 
-Opened from the Settings button "Add media" (Add media >, bottom right, in line with Credits). Wireframe, text and behavior: [`0005`](0005-own-media.md) § My media screen. Same header pattern as Credits (Back, title). Expanders for Music, Images and Metronome sounds; notices appear inside `<main>`. In the Track and Tick sound dropdowns on Settings, the user's own items follow the built-ins under a non-selectable "Uploaded" heading.
+Opened from the Settings button "Add media" (Add media >, bottom right, in line with Credits). Wireframe, text and behavior: [`0005`](0005-own-media.md) § My media screen. Same header pattern as Credits (Back, title). Expanders for Music, Images and Metronome sounds; notices appear inside `<main>`. In the Track list and the Tick sound dropdown on Settings, the user's own items follow the built-ins under a non-selectable "Uploaded" heading.
