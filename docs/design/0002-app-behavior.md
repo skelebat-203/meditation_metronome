@@ -2,12 +2,17 @@
 
 What the app does and how it behaves. Scope and build order live in the [roadmap](0001-roadmap.md).
 
+## Language
+
+- All text is in `js/strings.js` (English). A new string goes there, never inline; the app name is not translated.
+- The Android app shows the text in the device's language when the build has that translation (added by Google Play), otherwise English. Web and `file://` use English.
+
 ## Screens
 
 ### Launch screen
 - **Start button**, centered. Label is `Start {word}`; `{word}` is picked at random on each app open from: recovering, relaxing, centering, breathing.
 - Order, top to bottom: Start, Length, then the Metronome and Music toggles.
-- **Two on/off toggles** in a row under the Length picker: Metronome, Music. They start from the saved defaults (all on by default) and apply only to the next session. Persistent changes are made in saved settings.
+- **Two on/off toggles** in a row under the Length picker: Metronome, Music. They start from the saved defaults (all on by default) and apply only to the next session. Changes for every session are made in saved settings.
 - **Length** picker (Session length; labeled "Length" on the launch screen) between the Start button and the toggles (replaces the former Images toggle; Images is now in Settings only). Options: off (open-ended), 1 min, 3 min, 5–60 min in 5-minute steps; default off. Applies to the next session only; the saved default is set in Settings. See § Session length and marks.
 - On each app open, the start image is chosen at random. The start track is random unless one was saved (see § Music).
 - **Settings button**, top right. Opens the settings screen.
@@ -25,14 +30,14 @@ One screen, opened from either the launch or meditation screen. Changes are appl
 
 | Choice | What it does |
 |---|---|
-| Persistent | Saves the changes as defaults for every future session, applies them now, and returns to where Settings was opened (launch screen, or the running session) |
+| Every session | Saves the changes as defaults for every future session, applies them now, and returns to where Settings was opened (launch screen, or the running session) |
 | This session | Applies the changes without changing defaults. From the launch screen it starts the session; from a running session it returns to that session |
 
 Back with no changes leaves at once. Back with unsaved changes asks "Discard changes?" first (Discard / Keep editing); Android Back does the same. Layout and keyboard behavior: `0003` § Settings screen.
 
 Controls:
 - Music on/off, volume, and track (a list, `js/tracklist.js`). The first choice, Random, is selected by default; the user's own tracks follow the built-ins under an "Uploaded" group.
-- Loop (two-option switch, "Loop:"): All (default; whole shuffled list, stored `list`) or Selected (repeat the current track, stored `track`). Persistent saves it; This session applies for the session only. A change made mid-session takes effect when the current track ends. Unknown saved values fall back to All.
+- Loop (two-option switch, "Loop:"): All (default; whole shuffled list, stored `list`) or Selected (repeat the current track, stored `track`). Every session saves it; This session applies for the session only. A change made mid-session takes effect when the current track ends. Unknown saved values fall back to All.
 - Track list: stays open while tracks are tried. Picking a track plays it on a loop and marks its row with a music note (read as "playing"); picking it again stops it. Picking Random plays nothing. An outside tap, Esc, Tab or Back closes the list and stops the sound, as does leaving the app. In a running session the session's music pauses while a track is tried. A pick only fills in the setting; Save keeps it.
 - Metronome on/off and volume
 - Tick sound (dropdown): soft click / wood block / bell, then an "Uploaded" group with the user's own sounds (`0005`). One "Play tick sound" button plays the selected sound. A removed uploaded sound falls back to soft click.
@@ -60,7 +65,7 @@ Not a score or streak; only sound cues.
 
 ## Music
 - ~10 built-in tracks plus the user's own (`0005`), played in shuffled order (not just a random start track); reshuffled after each full pass; loops forever. With Loop set to Selected, the playing track repeats forever instead; the shuffled list is not advanced.
-- Start track: the Settings track dropdown starts with Random (the default). If a specific track was chosen and saved with Persistent, every future session starts with it, then plays the shuffled rest of the pass. With Random saved, or nothing saved, the start track is random on each app open. Random is stored as its own sentinel value; any other stored value must be a known track path or an `own:` id of an existing own track, or it is ignored. Choices made with This session (a track or Random) apply to that session only and are not saved. (`0004` #3, v0.6.2, v0.6.5)
+- Start track: the Settings track dropdown starts with Random (the default). If a specific track was chosen and saved with Every session, every future session starts with it, then plays the shuffled rest of the pass. With Random saved, or nothing saved, the start track is random on each app open. Random is stored as its own sentinel value; any other stored value must be a known track path or an `own:` id of an existing own track, or it is ignored. Choices made with This session (a track or Random) apply to that session only and are not saved. (`0004` #3, v0.6.2, v0.6.5)
 - Opus, ~48 kbps, loops of ~2–3 minutes per track.
 
 ## Images

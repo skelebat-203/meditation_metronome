@@ -166,7 +166,7 @@ const Metronome = (function () {
 
   function sampleFailed(err) {
     console.warn('Metronome sound failed:', err);
-    Music.showNotice('Could not load the metronome sound.');
+    Music.showNotice(T('tick_load_failed'));
   }
 
   function playSample(name, out, time, pitch) {

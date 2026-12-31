@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
@@ -22,8 +23,17 @@ import android.widget.FrameLayout;
 import androidx.webkit.WebViewAssetLoader;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * Single-screen WebView shell for the bundled web app.
@@ -37,6 +47,10 @@ public class MainActivity extends Activity {
     private static final String ASSET_PATH = "/assets/";
     private static final String ASSET_ROOT = "https://" + WebViewAssetLoader.DEFAULT_DOMAIN + ASSET_PATH + "web/";
     private static final String START_URL = ASSET_ROOT + "index.html";
+    private static final String STRINGS_URL = ASSET_ROOT + "js/strings.js";
+    private static final String STRINGS_ASSET = "web/js/strings.js";
+    private static final String STRING_PREFIX = "web_"; // must match build.gradle
+    private static final int BUFFER_BYTES = 4096;
     private static final int PERCENT = 100;
     private static final int REQUEST_PICK = 1;
     private static final String MIME_ANY = "*/*";
@@ -234,6 +248,49 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * js/strings.js in the device's language: the bundled English keys, with each value read from the
+     * string resources (where Play's translations are). One-way: the page still cannot call Android.
+     * Returns null on failure, so the loader serves the bundled English file.
+     */
+    private static WebResourceResponse translatedStrings(Context context) {
+        try (InputStream in = context.getAssets().open(STRINGS_ASSET)) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[BUFFER_BYTES];
+            for (int n = in.read(buffer); n != -1; n = in.read(buffer)) {
+                bytes.write(buffer, 0, n);
+            }
+            String source = new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+            JSONObject strings = new JSONObject(source.substring(source.indexOf('{'), source.lastIndexOf('}') + 1));
+            List<String> keys = new ArrayList<>();
+            for (Iterator<String> it = strings.keys(); it.hasNext(); ) {
+                keys.add(it.next());
+            }
+            for (String key : keys) {
+                int id = context.getResources().getIdentifier(STRING_PREFIX + key, "string", context.getPackageName());
+                if (id != 0) {
+                    strings.put(key, context.getString(id));
+                }
+            }
+            String script = "window.STRINGS = " + strings + ";\nwindow.STRINGS_LANG = "
+                    + JSONObject.quote(shownLanguage(context)) + ";\n";
+            return new WebResourceResponse("text/javascript", "utf-8",
+                    new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8)));
+        } catch (IOException | JSONException e) {
+            return null;
+        }
+    }
+
+    /** The language of the text shown: English unless the resources differ for this device. */
+    private static String shownLanguage(Context context) {
+        Configuration english = new Configuration(context.getResources().getConfiguration());
+        english.setLocale(Locale.ENGLISH);
+        Context englishContext = context.createConfigurationContext(english);
+        boolean same = englishContext.getString(R.string.web_keep_screen_awake)
+                .equals(context.getString(R.string.web_keep_screen_awake));
+        return same ? "en" : Locale.getDefault().toLanguageTag();
+    }
+
     /** Blocks every navigation and request outside the bundled web files; serves those through the loader. */
     private static class LocalOnlyClient extends WebViewClient {
         private final WebViewAssetLoader loader;
@@ -259,6 +316,12 @@ public class MainActivity extends Activity {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
+            if (STRINGS_URL.equals(uri.toString())) {
+                WebResourceResponse strings = translatedStrings(view.getContext());
+                if (strings != null) {
+                    return strings;
+                }
+            }
             return isLocal(uri.toString()) ? loader.shouldInterceptRequest(uri) : blocked();
         }
 

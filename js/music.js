@@ -99,7 +99,7 @@ const Music = (function () {
       const close = document.createElement('button');
       close.type = 'button';
       close.className = 'btn';
-      close.setAttribute('aria-label', 'Close message');
+      close.setAttribute('aria-label', T('close_message'));
       close.textContent = '✕';
       close.addEventListener('click', hideNotice);
       notice.append(noticeText, close);
@@ -118,10 +118,10 @@ const Music = (function () {
     failures++;
     if (failures >= tracks.length) {
       playing = false;
-      showNotice('Music could not be played.');
+      showNotice(T('music_failed'));
       return;
     }
-    showNotice('Could not play "' + title + '". Skipping to the next track.');
+    showNotice(T('track_failed_skipping', title));
     loadNext();
     play();
   }
@@ -219,7 +219,7 @@ const Music = (function () {
     if (p && p.catch) {
       p.catch(function (err) {
         console.warn('Music preview failed:', err);
-        if (previewAudio.error) showNotice('Could not play "' + track.title + '".');
+        if (previewAudio.error) showNotice(T('track_failed', track.title));
       });
     }
   }

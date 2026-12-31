@@ -3,6 +3,8 @@
 Roadmap: [`docs/design/0001-roadmap.md`](docs/design/0001-roadmap.md) · Behavior spec: [`docs/design/0002-app-behavior.md`](docs/design/0002-app-behavior.md)
 
 ## Current version
+v1.2.16 — Ready for Play's app translation (v1.2/9): text moved to `js/strings.js`, served translated by the Android app; "Persistent" renamed "Every session" (phone-tested). Next: upload to the closed test and turn on app translation in Play Console.
+
 v1.2.15 — Track list that stays open and plays a picked track, replacing the Track dropdown and preview button (v1.2/8). Release build for the closed test is next; the v1.1 closed test is running.
 
 v1.2.14 — Audio keeps playing while another app is viewed: `WebView.onPause()` is no longer called (v1.2/7; phone-tested; not tested on GrapheneOS).

@@ -79,3 +79,26 @@ def copyWebAssets = tasks.register('copyWebAssets', Sync) {
 }
 android.sourceSets.main.assets.srcDir(webAssetsDir)
 tasks.named('preBuild') { dependsOn copyWebAssets }
+
+// Turns js/strings.js into Android string resources (web_<key>), the form Play can translate.
+def webStringsResDir = layout.buildDirectory.dir('generated/webstrings')
+def generateWebStrings = tasks.register('generateWebStrings') {
+    def source = new File(webRoot, 'js/strings.js')
+    inputs.file(source)
+    outputs.dir(webStringsResDir)
+    doLast {
+        def text = source.getText('UTF-8')
+        def strings = new groovy.json.JsonSlurper().parseText(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1))
+        def xml = new StringBuilder('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n')
+        strings.each { key, value ->
+            def escaped = value.replace('\\', '\\\\').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+                    .replace("'", "\\'").replace('"', '\\"')
+            xml.append("    <string name=\"web_${key}\">${escaped}</string>\n")
+        }
+        def out = webStringsResDir.get().file('values/web_strings.xml').asFile
+        out.parentFile.mkdirs()
+        out.setText(xml.append('</resources>\n').toString(), 'UTF-8')
+    }
+}
+android.sourceSets.main.res.srcDir(webStringsResDir)
+tasks.named('preBuild') { dependsOn generateWebStrings }

@@ -14,55 +14,55 @@
   <main id="screen-launch" class="screen screen-launch" aria-labelledby="launch-title" hidden>
     <h1 id="launch-title" class="visually-hidden">Meditation Metronome</h1>
     <button type="button" class="btn btn-icon btn-top-right" data-action="open-settings">
-      <span aria-hidden="true">⚙</span> Settings
+      <span aria-hidden="true">⚙</span> <span data-i18n="settings"></span>
     </button>
     <div class="launch-center">
-      <button type="button" id="start" class="btn btn-start" data-action="start">Start</button>
-      <div class="length-picker"><label for="launch-length"><span aria-hidden="true">⏲</span> Length</label> <select id="launch-length" class="length-select" data-choices="length"></select></div>
-      <ul class="toggle-row" aria-label="This session">
-        <li><button type="button" class="btn btn-toggle" data-toggle="metronome" aria-pressed="true"><span aria-hidden="true">◷</span> Metronome <span class="toggle-state" aria-hidden="true"></span></button></li>
-        <li><button type="button" class="btn btn-toggle" data-toggle="music" aria-pressed="true"><span aria-hidden="true">♪</span> Music <span class="toggle-state" aria-hidden="true"></span></button></li>
+      <button type="button" id="start" class="btn btn-start" data-action="start" data-i18n="start"></button>
+      <div class="length-picker"><label for="launch-length"><span aria-hidden="true">⏲</span> <span data-i18n="length"></span></label> <select id="launch-length" class="length-select" data-choices="length"></select></div>
+      <ul class="toggle-row" data-i18n-label="this_session">
+        <li><button type="button" class="btn btn-toggle" data-toggle="metronome" aria-pressed="true"><span aria-hidden="true">◷</span> <span data-i18n="metronome"></span> <span class="toggle-state" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="btn btn-toggle" data-toggle="music" aria-pressed="true"><span aria-hidden="true">♪</span> <span data-i18n="music"></span> <span class="toggle-state" aria-hidden="true"></span></button></li>
       </ul>
     </div>
   </main>
 
   <main id="screen-meditation" class="screen screen-meditation" aria-labelledby="meditation-title" hidden>
-    <h1 id="meditation-title" class="visually-hidden">Meditation session</h1>
+    <h1 id="meditation-title" class="visually-hidden" data-i18n="meditation_session"></h1>
     <div class="controls">
-      <button type="button" class="btn btn-large btn-top-left" data-action="end"><span aria-hidden="true">■</span> End</button>
-      <button type="button" class="btn btn-large btn-top-right" data-action="open-settings"><span aria-hidden="true">⚙</span> Session settings</button>
+      <button type="button" class="btn btn-large btn-top-left" data-action="end"><span aria-hidden="true">■</span> <span data-i18n="end"></span></button>
+      <button type="button" class="btn btn-large btn-top-right" data-action="open-settings"><span aria-hidden="true">⚙</span> <span data-i18n="session_settings"></span></button>
     </div>
     <div id="session-timer" class="session-timer" hidden>
       <span id="timer-static" class="timer-face">0:00</span>
-      <button type="button" id="timer-toggle" class="timer-face timer-toggle" hidden><span class="timer-value">0:00</span> <span class="timer-mode"></span><span class="visually-hidden">, switch</span></button>
+      <button type="button" id="timer-toggle" class="timer-face timer-toggle" hidden><span class="timer-value">0:00</span> <span class="timer-mode"></span><span class="visually-hidden" data-i18n="switch_timer"></span></button>
     </div>
   </main>
 
   <main id="screen-settings" class="screen screen-settings" aria-labelledby="settings-title" hidden>
     <header class="settings-header">
-      <button type="button" class="btn" data-action="back-settings"><span aria-hidden="true">←</span> Back</button>
-      <h1 id="settings-title" tabindex="-1">Settings</h1>
+      <button type="button" class="btn" data-action="back-settings"><span aria-hidden="true">←</span> <span data-i18n="back"></span></button>
+      <h1 id="settings-title" tabindex="-1" data-i18n="settings"></h1>
       <div id="save-menu" class="save-menu">
-        <button type="button" id="save-toggle" class="btn" aria-label="Save changes" aria-expanded="false" aria-controls="save-panel">Save <span id="save-chevron" aria-hidden="true">▾</span></button>
+        <button type="button" id="save-toggle" class="btn" data-i18n-label="save_changes" aria-expanded="false" aria-controls="save-panel"><span data-i18n="save"></span> <span id="save-chevron" aria-hidden="true">▾</span></button>
         <ul id="save-panel" class="save-panel" hidden>
-          <li><button type="button" class="btn save-item" data-action="apply-persistent">Persistent</button></li>
-          <li><button type="button" class="btn save-item" data-action="apply-session">This session</button></li>
+          <li><button type="button" class="btn save-item" data-action="apply-persistent" data-i18n="every_session"></button></li>
+          <li><button type="button" class="btn save-item" data-action="apply-session" data-i18n="this_session"></button></li>
         </ul>
       </div>
     </header>
     <div id="discard-notice" class="discard-notice" hidden>
-      <h2 id="discard-title" tabindex="-1">Discard changes?</h2>
-      <button type="button" class="btn" data-action="discard">Discard</button>
-      <button type="button" class="btn" data-action="keep-editing">Keep editing</button>
+      <h2 id="discard-title" tabindex="-1" data-i18n="discard_changes"></h2>
+      <button type="button" class="btn" data-action="discard" data-i18n="discard"></button>
+      <button type="button" class="btn" data-action="keep-editing" data-i18n="keep_editing"></button>
     </div>
     <form id="settings-form" class="settings-form">
       <div class="settings-columns">
         <section class="settings-group" aria-labelledby="settings-music">
-          <h2 id="settings-music">Music</h2>
-          <label class="setting"><span>Music</span> <input type="checkbox" id="music" name="music" class="switch"></label>
-          <label class="setting" for="music-volume"><span>Music volume</span> <output for="music-volume" class="volume-value" aria-hidden="true"></output></label>
+          <h2 id="settings-music" data-i18n="music"></h2>
+          <label class="setting"><span data-i18n="music"></span> <input type="checkbox" id="music" name="music" class="switch"></label>
+          <label class="setting" for="music-volume"><span data-i18n="music_volume"></span> <output for="music-volume" class="volume-value" aria-hidden="true"></output></label>
           <input type="range" id="music-volume" name="musicVolume" min="0" max="100" step="5">
-          <span id="track-label" class="setting">Track</span>
+          <span id="track-label" class="setting" data-i18n="track"></span>
           <input type="hidden" name="track">
           <div class="track-field">
             <button type="button" id="track-pick" class="btn track-pick" aria-haspopup="listbox" aria-expanded="false" aria-controls="track-list" aria-labelledby="track-label track-value"><span id="track-value"></span> <span aria-hidden="true">▾</span></button>
@@ -70,73 +70,75 @@
           </div>
           <div id="track-backdrop" class="track-backdrop" hidden></div>
           <fieldset id="music-repeat" class="segmented" role="radiogroup">
-            <legend>Loop:</legend>
+            <legend data-i18n="loop"></legend>
             <div class="segmented-pill">
-              <label><input type="radio" name="musicRepeat" value="list" class="visually-hidden"><span>All</span></label>
-              <label><input type="radio" name="musicRepeat" value="track" class="visually-hidden"><span>Selected</span></label>
+              <label><input type="radio" name="musicRepeat" value="list" class="visually-hidden"><span data-i18n="loop_all"></span></label>
+              <label><input type="radio" name="musicRepeat" value="track" class="visually-hidden"><span data-i18n="loop_selected"></span></label>
             </div>
           </fieldset>
         </section>
         <section class="settings-group" aria-labelledby="settings-metronome">
-          <h2 id="settings-metronome">Metronome</h2>
-          <label class="setting"><span>Metronome</span> <input type="checkbox" id="metronome" name="metronome" class="switch"></label>
-          <label class="setting" for="metronome-volume"><span>Metronome volume</span> <output for="metronome-volume" class="volume-value" aria-hidden="true"></output></label>
+          <h2 id="settings-metronome" data-i18n="metronome"></h2>
+          <label class="setting"><span data-i18n="metronome"></span> <input type="checkbox" id="metronome" name="metronome" class="switch"></label>
+          <label class="setting" for="metronome-volume"><span data-i18n="metronome_volume"></span> <output for="metronome-volume" class="volume-value" aria-hidden="true"></output></label>
           <input type="range" id="metronome-volume" name="metronomeVolume" min="0" max="100" step="5">
-          <label class="setting" for="tick-sound"><span>Tick sound</span></label>
+          <label class="setting" for="tick-sound"><span data-i18n="tick_sound"></span></label>
           <select id="tick-sound" name="tickSound"></select>
-          <button type="button" class="btn btn-preview" data-action="preview-tick"><span aria-hidden="true">▶</span> Play tick sound</button>
+          <button type="button" class="btn btn-preview" data-action="preview-tick"><span aria-hidden="true">▶</span> <span data-i18n="play_tick_sound"></span></button>
         </section>
         <section class="settings-group" aria-labelledby="settings-session">
-          <h2 id="settings-session">Session</h2>
-          <label class="setting" for="session-length"><span>Session length</span></label>
+          <h2 id="settings-session" data-i18n="session"></h2>
+          <label class="setting" for="session-length"><span data-i18n="session_length"></span></label>
           <select id="session-length" name="sessionLength" data-choices="length"></select>
-          <label class="setting"><span>Marks</span> <input type="checkbox" id="marks" name="marks" class="switch"></label>
-          <label class="setting" for="mark-interval"><span>Mark every</span></label>
+          <label class="setting"><span data-i18n="marks"></span> <input type="checkbox" id="marks" name="marks" class="switch"></label>
+          <label class="setting" for="mark-interval"><span data-i18n="mark_every"></span></label>
           <select id="mark-interval" name="markInterval" data-choices="interval"></select>
         </section>
         <section class="settings-group" aria-labelledby="settings-display">
-          <h2 id="settings-display">Display</h2>
-          <label class="setting"><span>Images</span> <input type="checkbox" id="images" name="images" class="switch"></label>
-          <label class="setting"><span>Session timer</span> <input type="checkbox" id="timer" name="timer" class="switch"></label>
-          <label class="setting"><span>Keep screen awake</span> <input type="checkbox" id="keep-awake" name="keepAwake" class="switch"></label>
+          <h2 id="settings-display" data-i18n="display"></h2>
+          <label class="setting"><span data-i18n="images"></span> <input type="checkbox" id="images" name="images" class="switch"></label>
+          <label class="setting"><span data-i18n="session_timer"></span> <input type="checkbox" id="timer" name="timer" class="switch"></label>
+          <label class="setting"><span data-i18n="keep_screen_awake"></span> <input type="checkbox" id="keep-awake" name="keepAwake" class="switch"></label>
         </section>
       </div>
       <div class="settings-links">
-        <button type="button" class="btn" data-action="open-credits">Credits <span aria-hidden="true">›</span></button>
-        <button type="button" class="btn" data-action="open-media">Add media <span aria-hidden="true">›</span></button>
+        <button type="button" class="btn" data-action="open-credits"><span data-i18n="credits"></span> <span aria-hidden="true">›</span></button>
+        <button type="button" class="btn" data-action="open-media"><span data-i18n="add_media"></span> <span aria-hidden="true">›</span></button>
       </div>
       <p class="settings-privacy">
-        <a class="btn" href="https://skelebat-203.github.io/meditation_metronome/privacy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy policy (opens in your browser)">Privacy policy <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://skelebat-203.github.io/meditation_metronome/privacy/" target="_blank" rel="noopener noreferrer" data-i18n-label="privacy_policy_browser"><span data-i18n="privacy_policy"></span> <span aria-hidden="true">↗</span></a>
       </p>
     </form>
   </main>
 
   <main id="screen-credits" class="screen screen-settings" aria-labelledby="credits-title" hidden>
     <header class="settings-header">
-      <button type="button" class="btn" data-action="back"><span aria-hidden="true">←</span> Back</button>
-      <h1 id="credits-title" tabindex="-1">Credits</h1>
+      <button type="button" class="btn" data-action="back"><span aria-hidden="true">←</span> <span data-i18n="back"></span></button>
+      <h1 id="credits-title" tabindex="-1" data-i18n="credits"></h1>
     </header>
     <div id="credits-list" class="settings-form credits"></div>
   </main>
 
   <main id="screen-media" class="screen screen-settings" aria-labelledby="media-title" hidden>
     <header class="settings-header">
-      <button type="button" class="btn" data-action="back"><span aria-hidden="true">←</span> Back</button>
-      <h1 id="media-title" tabindex="-1">My media</h1>
+      <button type="button" class="btn" data-action="back"><span aria-hidden="true">←</span> <span data-i18n="back"></span></button>
+      <h1 id="media-title" tabindex="-1" data-i18n="my_media"></h1>
     </header>
     <div class="settings-form media">
-      <p id="media-unavailable" hidden>Your own files cannot be saved on this device.</p>
+      <p id="media-unavailable" hidden data-i18n="media_unavailable"></p>
       <div id="media-body">
-        <p>Stays on this device.</p>
-        <p id="media-used">Used 0.0 MB</p>
-        <section class="media-section" data-kind="music" data-accept="audio/*" data-title="Music" data-add="Add music"></section>
-        <section class="media-section" data-kind="image" data-accept="image/*" data-title="Images" data-add="Add images"></section>
-        <section class="media-section" data-kind="tick" data-accept="audio/*" data-title="Metronome sounds" data-add="Add metronome sounds"></section>
+        <p data-i18n="stays_on_device"></p>
+        <p id="media-used"></p>
+        <section class="media-section" data-kind="music" data-accept="audio/*"></section>
+        <section class="media-section" data-kind="image" data-accept="image/*"></section>
+        <section class="media-section" data-kind="tick" data-accept="audio/*"></section>
       </div>
     </div>
   </main>
 
   <!-- Classic scripts, not ES modules: modules are blocked when index.html is opened from file://. -->
+  <script src="js/strings.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/constants.js"></script>
   <script src="js/shuffle.js"></script>
   <script src="js/ownmedia.js"></script>

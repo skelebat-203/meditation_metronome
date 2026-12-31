@@ -126,6 +126,7 @@ Started 2026-11-15 while v1.1 (Google Play) waits on the user's account and the 
 6. Security review — last; bumps to v1.3.0. [p-MetMet-0005]
 7. Keep playing while another app is viewed (user feedback 2026-12-30). First try: leave out `WebView.onPause()`. If that is not enough: foreground service + media notification. Before item 5. ✅ (v1.2.14; leaving out `onPause()` was enough, phone-tested) [p-MetMet-0017]
 8. Track list that stays open: a pick plays the track; an outside tap, Esc or Back closes it; replaces the Track dropdown and the 5 s preview button (user feedback, design approved 2026-12-30). Before item 5. ✅ (v1.2.15; phone-tested) [p-MetMet-0016]
+9. Ready for translation: every word the app shows lives in `js/strings.js`, the Android build turns them into string resources, and the app shows them in the device's language, so Play's free translation applies. GitHub and F-Droid builds stay English. The "Persistent" save option is renamed "Every session". ✅ (v1.2.16; phone-tested)
 
 Added during v1.2: music track Glory in Her Mind, with no license listed (user decision; exception to the license rule) ✅ (v1.2.5).
 

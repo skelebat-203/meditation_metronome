@@ -7,16 +7,21 @@
 const MediaScreen = (function () {
   const C = APP.OWN_MEDIA;
   const REASONS = {
-    format: 'unsupported format',
-    size: 'over ' + C.MAX_IMAGE_LONG_SIDE_PX + 'px',
-    bytes: 'over ' + (C.MAX_TICK_BYTES / C.BYTES_PER_MB) + ' MB',
-    duplicate: 'already added',
-    error: 'could not be saved',
+    format: T('unsupported_format'),
+    size: T('over_px', C.MAX_IMAGE_LONG_SIDE_PX),
+    bytes: T('over_mb', C.MAX_TICK_BYTES / C.BYTES_PER_MB),
+    duplicate: T('already_added'),
+    error: T('could_not_be_saved'),
   };
-  const QUOTA_TEXT = 'Not enough storage. Remove some of your files and try again.';
+  const QUOTA_TEXT = T('not_enough_storage');
+  // Section heading and button texts for each kind (keys of js/strings.js).
+  const TEXT = {};
+  TEXT[C.KINDS.MUSIC] = { title: 'music', add: 'add_music', removeAll: 'remove_all_music', removedAll: 'removed_all_music' };
+  TEXT[C.KINDS.IMAGE] = { title: 'images', add: 'add_images', removeAll: 'remove_all_images', removedAll: 'removed_all_images' };
+  TEXT[C.KINDS.TICK] = { title: 'metronome_sounds', add: 'add_metronome_sounds', removeAll: 'remove_all_sounds', removedAll: 'removed_all_sounds' };
   const HINTS = {};
-  HINTS[C.KINDS.IMAGE] = 'Images where the long side is less than ' + C.MIN_IMAGE_LONG_SIDE_PX + 'px may not fill the screen';
-  HINTS[C.KINDS.TICK] = 'Sounds longer than the metronome will be shortened.';
+  HINTS[C.KINDS.IMAGE] = T('small_images_hint', C.MIN_IMAGE_LONG_SIDE_PX);
+  HINTS[C.KINDS.TICK] = T('long_sounds_hint');
 
   const sections = {}; // kind -> { list, empty, removeAll, add, actions }
   let announce = function () {};
@@ -42,7 +47,7 @@ const MediaScreen = (function () {
   function askConfirm(host, message, yesLabel, onYes) {
     const saved = document.createDocumentFragment();
     while (host.firstChild) saved.appendChild(host.firstChild);
-    const keep = button('Keep', function () {
+    const keep = button(T('keep'), function () {
       while (host.firstChild) host.removeChild(host.firstChild);
       host.appendChild(saved);
       host.querySelector('button').focus();
@@ -55,7 +60,7 @@ const MediaScreen = (function () {
     OwnMedia.remove(ids).then(function () {
       announce(text);
       focusEl.focus();
-    }, function () { Music.showNotice('Could not remove. Try again.'); });
+    }, function () { Music.showNotice(T('could_not_remove')); });
   }
 
   function renderList(kind) {
@@ -65,11 +70,11 @@ const MediaScreen = (function () {
     recs.forEach(function (rec) {
       const li = el('li', 'media-item');
       li.append(el('span', 'media-name', rec.name), el('span', 'media-size', mb(rec.size)));
-      li.appendChild(button('Remove', function () {
-        askConfirm(li, 'Remove ' + rec.name + '?', 'Remove', function () {
-          removeAndAnnounce([rec.id], 'Removed ' + rec.name, s.add);
+      li.appendChild(button(T('remove'), function () {
+        askConfirm(li, T('remove_named_ask', rec.name), T('remove'), function () {
+          removeAndAnnounce([rec.id], T('removed_named', rec.name), s.add);
         });
-      }, 'Remove ' + rec.name));
+      }, T('remove_named', rec.name)));
       s.list.appendChild(li);
     });
     s.list.hidden = !recs.length;
@@ -79,14 +84,14 @@ const MediaScreen = (function () {
 
   function refresh() {
     Object.keys(sections).forEach(renderList);
-    OwnMedia.usedBytes().then(function (n) { document.getElementById('media-used').textContent = 'Used ' + mb(n); });
+    OwnMedia.usedBytes().then(function (n) { document.getElementById('media-used').textContent = T('used_mb', (n / C.BYTES_PER_MB).toFixed(1)); });
   }
 
   // Adds the picked files one by one, then reports one summary.
   function addFiles(kind, files) {
     const s = sections[kind];
     if (!files.length) return;
-    announce('Adding ' + files.length + (files.length === 1 ? ' file' : ' files') + '...');
+    announce(T('files_being_added', files.length)); // one form for any count, so it translates
     let added = 0;
     const failed = [];
     let full = false;
@@ -101,10 +106,10 @@ const MediaScreen = (function () {
       });
     }, Promise.resolve()).then(function () {
       const parts = [];
-      if (added) parts.push('Added ' + added + '.');
-      if (failed.length) parts.push('Could not add ' + failed.length + ': ' + failed.join(', ') + '.');
+      if (added) parts.push(T('added_count', added));
+      if (failed.length) parts.push(T('could_not_add', failed.length, failed.join(', ')));
       if (full) parts.push(QUOTA_TEXT);
-      Music.showNotice(parts.join(' ') || 'Nothing was added.');
+      Music.showNotice(parts.join(' ') || T('nothing_was_added'));
       refresh();
       s.add.focus();
     });
@@ -123,14 +128,14 @@ const MediaScreen = (function () {
     expander.setAttribute('aria-controls', panelId);
     const chevron = el('span', null, '▾');
     chevron.setAttribute('aria-hidden', 'true');
-    expander.append(host.dataset.title + ' ', chevron);
+    expander.append(T(TEXT[kind].title) + ' ', chevron);
     h2.appendChild(expander);
 
     const panel = el('div', 'media-panel');
     panel.id = panelId;
     panel.hidden = true;
     const list = el('ul', 'media-list');
-    const empty = el('p', 'media-empty', 'Nothing added yet.');
+    const empty = el('p', 'media-empty', T('nothing_added_yet'));
     const actions = el('div', 'media-actions');
     const input = el('input');
     input.type = 'file';
@@ -143,13 +148,13 @@ const MediaScreen = (function () {
       input.value = '';
       addFiles(kind, files);
     });
-    const add = button('+ ' + host.dataset.add, function () { input.click(); });
-    const removeAll = button('Remove all', function () {
+    const add = button(T(TEXT[kind].add), function () { input.click(); });
+    const removeAll = button(T('remove_all'), function () {
       const ids = OwnMedia.list(kind).map(function (r) { return r.id; });
-      askConfirm(actions, 'Remove all ' + ids.length + '?', 'Remove all', function () {
-        removeAndAnnounce(ids, 'Removed all ' + host.dataset.title.toLowerCase(), add);
+      askConfirm(actions, T('remove_all_ask', ids.length), T('remove_all'), function () {
+        removeAndAnnounce(ids, T(TEXT[kind].removedAll), add);
       });
-    }, 'Remove all ' + host.dataset.title.toLowerCase());
+    }, T(TEXT[kind].removeAll));
     actions.append(add, removeAll);
     panel.append(list, empty);
     if (HINTS[kind]) {

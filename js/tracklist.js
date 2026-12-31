@@ -29,7 +29,7 @@ const TrackList = (function () {
       mark.textContent = id === playingId ? '♪' : '';
       if (id === playingId) {
         mark.setAttribute('role', 'img');
-        mark.setAttribute('aria-label', 'playing');
+        mark.setAttribute('aria-label', T('playing'));
       } else {
         mark.removeAttribute('role');
         mark.removeAttribute('aria-label');

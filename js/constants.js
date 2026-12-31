@@ -17,16 +17,16 @@ const APP = Object.freeze({
       BELL: 'bell',
     }),
     SOUND_LABELS: Object.freeze({
-      'soft-click': 'Soft click',
-      'wood-block': 'Wood block',
-      'bell': 'Bell',
+      'soft-click': T('soft_click'),
+      'wood-block': T('wood_block'),
+      'bell': T('bell'),
     }),
     DEFAULT_SOUND: 'soft-click',
     DEFAULT_VOLUME: 0.7, // 0..1
   }),
   MUSIC: Object.freeze({
     RANDOM: 'random', // track choice sentinel: random start track (form value and saved value)
-    RANDOM_LABEL: 'Random',
+    RANDOM_LABEL: T('random'),
     TRACKS: Object.freeze([
       Object.freeze({ title: 'Accept Fate', src: 'assets/music/accept-fate.opus' }),
       Object.freeze({ title: 'Ambient Peaceful Sunset Background', src: 'assets/music/ambient-peaceful-sunset-background.opus' }),
@@ -78,7 +78,7 @@ const APP = Object.freeze({
     DB_NAME: 'meditation-metronome-media',
     STORE: 'media',
     ID_PREFIX: 'own:', // saved id of an own item: ID_PREFIX + uuid
-    UPLOADED_LABEL: 'Uploaded', // non-selectable group heading in the Settings choices
+    UPLOADED_LABEL: T('uploaded'), // non-selectable group heading in the Settings choices
     MAX_IMAGE_LONG_SIDE_PX: 4096, // longer images are rejected
     MIN_IMAGE_LONG_SIDE_PX: 1280, // shorter images may not fill the screen (hint only)
     DECODE_TIMEOUT_MS: 10000, // audio validation gives up after this long
@@ -90,7 +90,7 @@ const APP = Object.freeze({
     BYTES_PER_MB: 1048576,
     KINDS: Object.freeze({ MUSIC: 'music', IMAGE: 'image', TICK: 'tick' }),
   }),
-  START_WORDS: Object.freeze(['recovering', 'relaxing', 'centering', 'breathing']),
+  START_LABELS: Object.freeze([T('start_recovering'), T('start_relaxing'), T('start_centering'), T('start_breathing')]),
   CONTROLS_IDLE_MS: 4000, // meditation-screen controls hide after this long without input
   TIMER_UPDATE_MS: 1000,
   SESSION: Object.freeze({
@@ -102,7 +102,7 @@ const APP = Object.freeze({
   }),
   SETTINGS: Object.freeze({
     STORAGE_KEY: 'meditation-metronome.settings',
-    // Saved defaults. The music track is saved separately (settings.js), only via Persistent.
+    // Saved defaults. The music track is saved separately (settings.js), only via Every session.
     DEFAULTS: Object.freeze({
       music: true,
       musicVolume: 0.5,

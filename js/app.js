@@ -5,12 +5,13 @@
 const $ = function (sel, root) { return (root || document).querySelector(sel); };
 const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+const APP_NAME = 'Meditation Metronome'; // never translated
 const SCREEN_TITLES = {};
-SCREEN_TITLES[APP.SCREEN_IDS.LAUNCH] = 'Meditation Metronome';
-SCREEN_TITLES[APP.SCREEN_IDS.MEDITATION] = 'Meditating — Meditation Metronome';
-SCREEN_TITLES[APP.SCREEN_IDS.SETTINGS] = 'Settings — Meditation Metronome';
-SCREEN_TITLES[APP.SCREEN_IDS.CREDITS] = 'Credits — Meditation Metronome';
-SCREEN_TITLES[APP.SCREEN_IDS.MEDIA] = 'My media — Meditation Metronome';
+SCREEN_TITLES[APP.SCREEN_IDS.LAUNCH] = APP_NAME;
+SCREEN_TITLES[APP.SCREEN_IDS.MEDITATION] = T('meditating') + ' — ' + APP_NAME;
+SCREEN_TITLES[APP.SCREEN_IDS.SETTINGS] = T('settings') + ' — ' + APP_NAME;
+SCREEN_TITLES[APP.SCREEN_IDS.CREDITS] = T('credits') + ' — ' + APP_NAME;
+SCREEN_TITLES[APP.SCREEN_IDS.MEDIA] = T('my_media') + ' — ' + APP_NAME;
 
 // History entries above the launch screen, so the end of a session can go back to it from any screen.
 const SCREEN_DEPTH = {};
@@ -106,15 +107,15 @@ function renderToggles() {
   $$('[data-toggle]').forEach(function (btn) {
     const on = s[btn.dataset.toggle];
     btn.setAttribute('aria-pressed', String(on));
-    $('.toggle-state', btn).textContent = on ? 'on' : 'off';
+    $('.toggle-state', btn).textContent = T(on ? 'state_on' : 'state_off');
   });
   $('#launch-length').value = String(s.sessionLength);
 }
 
 // Duration labels for the Session length and Mark every pickers.
 function durationLabel(seconds) {
-  if (seconds === 0) return 'Off';
-  return seconds / 60 + ' min';
+  if (seconds === 0) return T('off_choice');
+  return T('minutes', seconds / 60);
 }
 
 const CHOICES = { length: Settings.lengthChoices(), interval: Settings.intervalChoices() };
@@ -164,18 +165,18 @@ function updateTimer() {
     timerStaticEl.textContent = formatElapsed(elapsedMs);
     return;
   }
-  $('.timer-mode', timerToggleEl).textContent = showRemaining ? 'remaining' : 'elapsed';
+  $('.timer-mode', timerToggleEl).textContent = T(showRemaining ? 'remaining' : 'elapsed');
   // Round remaining up so it reads 0:00 only at the end.
   $('.timer-value', timerToggleEl).textContent = showRemaining
     ? formatElapsed(Math.ceil(Math.max(0, lengthMs - elapsedMs) / 1000) * 1000)
     : formatElapsed(elapsedMs);
-  $('.visually-hidden', timerToggleEl).textContent = showRemaining ? ', switch to elapsed' : ', switch to remaining';
+  $('.visually-hidden', timerToggleEl).textContent = T(showRemaining ? 'switch_to_elapsed' : 'switch_to_remaining');
 }
 
 timerToggleEl.addEventListener('click', function () {
   showRemaining = !showRemaining;
   updateTimer();
-  statusEl.textContent = showRemaining ? 'Timer shows time remaining' : 'Timer shows time elapsed';
+  statusEl.textContent = T(showRemaining ? 'timer_shows_remaining' : 'timer_shows_elapsed');
 });
 
 // Session length reached: end chime, fade out, then back to the launch screen once the chime ends.
@@ -194,7 +195,7 @@ function finishSession(chimeMs) {
 function wakeLockFailed() {
   if (!inSession || wakeNoticeShown) return;
   wakeNoticeShown = true;
-  Music.showNotice('Could not keep the screen awake. Your screen may turn off during the session.');
+  Music.showNotice(T('wake_lock_failed'));
 }
 
 function requestWakeLock() {
@@ -260,7 +261,7 @@ function startSession(replace) {
   applySession();
   goTo(APP.SCREEN_IDS.MEDITATION, replace === true);
   showControls();
-  statusEl.textContent = 'Session started';
+  statusEl.textContent = T('session_started');
 }
 
 function endSession() {
@@ -280,7 +281,7 @@ function endSession() {
   slideshowEl.hidden = false; // launch background
   renderToggles();
   showScreen(APP.SCREEN_IDS.LAUNCH, $('#start'));
-  statusEl.textContent = completed ? 'Session complete' : 'Session ended';
+  statusEl.textContent = T(completed ? 'session_complete' : 'session_ended');
 }
 
 // ---------- Meditation controls: hide when idle, show on any input ----------
@@ -418,7 +419,7 @@ function discardAndLeave() {
   history.back();
 }
 
-// Persistent: save defaults, apply, then history.back() lands on the screen Settings was opened from
+// Every session: save defaults, apply, then history.back() lands on the screen Settings was opened from
 // (launch screen, or the running session). This session: apply; from the launch screen the session
 // starts, from a running session it returns to it.
 function applyAndClose(persistent) {
@@ -434,7 +435,7 @@ function applyAndClose(persistent) {
   }
   applySession();
   renderToggles();
-  statusEl.textContent = persistent ? 'Settings saved' : 'Settings applied to this session';
+  statusEl.textContent = T(persistent ? 'settings_saved' : 'settings_applied');
   leavingSettings = true;
   history.back();
 }
@@ -481,20 +482,26 @@ form.addEventListener('submit', function (e) { e.preventDefault(); });
 // ---------- Credits ----------
 
 // Builds the credits list once from CREDITS (js/credits.js). Source is plain text: the app opens no links.
+// License names stay as they are; the words around them are translated.
+function licenseText(license) {
+  if (license === 'Public domain') return T('public_domain');
+  return license.replace('modified: resized, converted to WebP', T('modified_note'));
+}
+
 function renderCredits() {
   const root = $('#credits-list');
   CREDITS.forEach(function (group) {
     const section = document.createElement('section');
     section.className = 'settings-group';
     const h2 = document.createElement('h2');
-    h2.textContent = group.heading;
+    h2.textContent = T(group.heading.toLowerCase()); // 'music' or 'images'
     const ul = document.createElement('ul');
     group.items.forEach(function (item) {
       const li = document.createElement('li');
       const h3 = document.createElement('h3');
       h3.textContent = item.title;
       li.appendChild(h3);
-      [['Author', item.author], ['Source', item.source], ['License', item.license]].forEach(function (row) {
+      [[T('author'), item.author], [T('source'), item.source], [T('license'), licenseText(item.license)]].forEach(function (row) {
         if (!row[1]) return; // no license listed for one track
         const p = document.createElement('p');
         p.textContent = row[0] + ': ' + row[1];
@@ -570,7 +577,7 @@ OwnMedia.init().then(function (skipped) {
   console.warn('Own media unavailable:', err);
 }).then(function () {
   MediaScreen.init(function (text) { statusEl.textContent = text; });
-  $('#start').textContent = 'Start ' + APP.START_WORDS[Math.floor(Math.random() * APP.START_WORDS.length)];
+  $('#start').textContent = APP.START_LABELS[Math.floor(Math.random() * APP.START_LABELS.length)];
   syncOwnMedia();
   renderCredits();
   Slideshow.mount(slideshowEl);
@@ -578,5 +585,5 @@ OwnMedia.init().then(function (skipped) {
   renderToggles();
   history.replaceState({ screen: APP.SCREEN_IDS.LAUNCH }, '');
   showScreen(APP.SCREEN_IDS.LAUNCH, $('#start'));
-  if (unreadable) Music.showNotice('Some of your files could not be read and were removed.');
+  if (unreadable) Music.showNotice(T('files_unreadable'));
 });

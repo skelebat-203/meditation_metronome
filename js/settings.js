@@ -1,10 +1,10 @@
 'use strict';
 
 // Settings state. Two layers:
-//   saved   — defaults for every session, kept in localStorage ("Persistent").
+//   saved   — defaults for every session, kept in localStorage ("Every session").
 //   session — what the current/next session uses ("This session"); starts as a copy of saved.
 // Track choice (session.trackChoice): APP.MUSIC.RANDOM or a track id (a built-in's file path, or an own
-// media id). A specific track is saved by its id with Persistent; Random is saved as the sentinel. With
+// media id). A specific track is saved by its id with Every session; Random is saved as the sentinel. With
 // Random, or no valid saved track, each app open starts on a random track. session.track is the id
 // actually playing. Own media loads asynchronously, so ids of own items are only checked by reconcile().
 
